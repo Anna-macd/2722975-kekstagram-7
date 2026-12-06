@@ -1,4 +1,5 @@
 import {hasValidHashtags, hasAllowedHashtagCount, hasUniqueHashtags, hasValidComment} from './validation.js';
+import {resetImageEditor} from './image-editor.js';
 
 const form = document.querySelector('.img-upload__form');
 const fileInput = form.querySelector('.img-upload__input');
@@ -27,6 +28,7 @@ function closeUploadForm() {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
+  resetImageEditor();
   pristine.reset();
   fileInput.focus();
 }

@@ -14,7 +14,7 @@ function load(route, method = Method.GET, body = null) {
       if (!response.ok) {
         throw new Error(ErrorText[method]);
       }
-      return response.json();
+      return method === Method.GET ? response.json() : response;
     })
     .catch(() => {
       throw new Error(ErrorText[method]);

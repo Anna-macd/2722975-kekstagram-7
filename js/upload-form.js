@@ -3,6 +3,7 @@ import {resetImageEditor} from './image-editor.js';
 import {isEscapeKey} from './util.js';
 import {sendData} from './api.js';
 import {showSuccessMessage, showErrorMessage, isMessageOpen} from './message.js';
+import {loadImagePreview, resetImagePreview} from './image-upload.js';
 
 const SubmitButtonText = {
   IDLE: 'Опубликовать',
@@ -38,6 +39,7 @@ function closeUploadForm() {
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
   resetImageEditor();
+  resetImagePreview();
   pristine.reset();
   fileInput.focus();
 }
@@ -49,19 +51,25 @@ function onDocumentKeydown(evt) {
   }
 }
 
-fileInput.addEventListener('change', () => {
-  if (fileInput.files.length) {
+function onFileInputChange() {
+  const file = fileInput.files[0];
+  if (file) {
+    if (!loadImagePreview(file)) {
+      fileInput.value = '';
+      showErrorMessage();
+      return;
+    }
     overlay.classList.remove('hidden');
     document.body.classList.add('modal-open');
     document.addEventListener('keydown', onDocumentKeydown);
     closeButton.focus();
   }
-});
+}
 
-closeButton.addEventListener('click', (evt) => {
+function onCloseButtonClick(evt) {
   evt.preventDefault();
   closeUploadForm();
-});
+}
 
 function setSubmitButtonState(isDisabled) {
   isSubmitting = isDisabled;
@@ -86,3 +94,5 @@ function onFormSubmit(evt) {
 }
 
 form.addEventListener('submit', onFormSubmit);
+fileInput.addEventListener('change', onFileInputChange);
+closeButton.addEventListener('click', onCloseButtonClick);

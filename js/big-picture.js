@@ -7,6 +7,8 @@ const commentsContainer = bigPicture.querySelector('.social__comments');
 const commentTemplate = commentsContainer.querySelector('.social__comment').cloneNode(true);
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 const commentCount = bigPicture.querySelector('.social__comment-count');
+const commentsCount = commentCount.querySelector('.comments-count');
+const shownCommentsCount = commentCount.querySelector('.social__comment-shown-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const likesCount = bigPicture.querySelector('.likes-count');
 const caption = bigPicture.querySelector('.social__caption');
@@ -31,7 +33,8 @@ function showMoreComments() {
   const nextComments = photoComments.slice(visibleComments, visibleComments + COMMENTS_STEP);
   renderComments(nextComments);
   visibleComments += nextComments.length;
-  commentCount.textContent = `${visibleComments} из ${photoComments.length} комментариев`;
+  shownCommentsCount.textContent = visibleComments;
+  commentsCount.textContent = photoComments.length;
   commentsLoader.classList.toggle('hidden', visibleComments >= photoComments.length);
 }
 

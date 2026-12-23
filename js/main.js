@@ -2,12 +2,14 @@ import {getData} from './api.js';
 import {renderPictures} from './pictures.js';
 import {openBigPicture} from './big-picture.js';
 import {showLoadError} from './message.js';
+import {initFilters} from './filters.js';
 import './upload-form.js';
 
 const picturesContainer = document.querySelector('.pictures');
 
 function initPictures(photos) {
   renderPictures(photos);
+  initFilters(photos, renderPictures);
 
   function onPicturesClick(evt) {
     const picture = evt.target.closest('.picture');

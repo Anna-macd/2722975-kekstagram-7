@@ -12,4 +12,14 @@ function isEscapeKey(evt) {
   return evt.key === 'Escape';
 }
 
-export {getRandomInteger, getRandomItem, createIdGenerator, isEscapeKey};
+// На основе функции из задания «Получить функции от Кекса».
+// https://www.freecodecamp.org/news/javascript-debounce-example
+function debounce(callback, timeoutDelay = 500) {
+  let timeoutId;
+  return (...rest) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => callback(...rest), timeoutDelay);
+  };
+}
+
+export {getRandomInteger, getRandomItem, createIdGenerator, isEscapeKey, debounce};

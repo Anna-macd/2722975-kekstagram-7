@@ -18,14 +18,16 @@ const MESSAGES = [
   'Лица у людей на фотке перекошены, как будто их избивают. Как можно было поймать такой неудачный момент?!',
 ];
 
-const createPhotos = () => {
+function createPhotos() {
   const getCommentId = createIdGenerator();
-  const createComment = () => ({
-    id: getCommentId(),
-    avatar: `img/avatar-${getRandomInteger(1, 6)}.svg`,
-    message: Array.from({length: getRandomInteger(1, 2)}, () => getRandomItem(MESSAGES)).join(' '),
-    name: getRandomItem(NAMES),
-  });
+  function createComment() {
+    return {
+      id: getCommentId(),
+      avatar: `img/avatar-${getRandomInteger(1, 6)}.svg`,
+      message: Array.from({length: getRandomInteger(1, 2)}, () => getRandomItem(MESSAGES)).join(' '),
+      name: getRandomItem(NAMES),
+    };
+  }
   return Array.from({length: PHOTO_COUNT}, (_, index) => ({
     id: index + 1,
     url: `photos/${index + 1}.jpg`,
@@ -33,6 +35,6 @@ const createPhotos = () => {
     likes: getRandomInteger(15, 200),
     comments: Array.from({length: getRandomInteger(0, 30)}, createComment),
   }));
-};
+}
 
 export {createPhotos};

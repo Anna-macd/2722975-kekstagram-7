@@ -1,7 +1,7 @@
 const picturesContainer = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
 
-const renderPictures = (photos) => {
+function renderPictures(photos) {
   const fragment = document.createDocumentFragment();
 
   photos.forEach(({id, url, description, likes, comments}) => {
@@ -16,6 +16,6 @@ const renderPictures = (photos) => {
   });
 
   picturesContainer.append(fragment);
-};
+}
 
 export {renderPictures};

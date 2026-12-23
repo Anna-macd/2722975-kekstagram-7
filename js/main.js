@@ -1,16 +1,24 @@
-import {createPhotos} from './data.js';
+import {getData} from './api.js';
 import {renderPictures} from './pictures.js';
 import {openBigPicture} from './big-picture.js';
+import {showLoadError} from './message.js';
 import './upload-form.js';
 
-const photos = createPhotos();
-renderPictures(photos);
+const picturesContainer = document.querySelector('.pictures');
 
-document.querySelector('.pictures').addEventListener('click', (evt) => {
-  const picture = evt.target.closest('.picture');
-  if (picture) {
-    evt.preventDefault();
-    const photo = photos.find((item) => item.id === Number(picture.dataset.pictureId));
-    openBigPicture(photo);
+function initPictures(photos) {
+  renderPictures(photos);
+
+  function onPicturesClick(evt) {
+    const picture = evt.target.closest('.picture');
+    if (picture) {
+      evt.preventDefault();
+      const photo = photos.find((item) => item.id === Number(picture.dataset.pictureId));
+      openBigPicture(photo);
+    }
   }
-});
+
+  picturesContainer.addEventListener('click', onPicturesClick);
+}
+
+getData().then(initPictures).catch(showLoadError);

@@ -1,12 +1,21 @@
 import {hasValidHashtags, hasAllowedHashtagCount, hasUniqueHashtags, hasValidComment} from './validation.js';
 import {resetImageEditor} from './image-editor.js';
+import {isEscapeKey} from './util.js';
+import {sendData} from './api.js';
+import {showSuccessMessage, showErrorMessage, isMessageOpen} from './message.js';
 
+const SubmitButtonText = {
+  IDLE: 'Опубликовать',
+  SENDING: 'Публикую...',
+};
 const form = document.querySelector('.img-upload__form');
 const fileInput = form.querySelector('.img-upload__input');
 const overlay = form.querySelector('.img-upload__overlay');
 const closeButton = form.querySelector('.img-upload__cancel');
 const hashtagsInput = form.querySelector('.text__hashtags');
 const descriptionInput = form.querySelector('.text__description');
+const submitButton = form.querySelector('.img-upload__submit');
+let isSubmitting = false;
 
 const pristine = new Pristine(form, {
   classTo: 'img-upload__field-wrapper',
@@ -34,7 +43,7 @@ function closeUploadForm() {
 }
 
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape' && evt.target !== hashtagsInput && evt.target !== descriptionInput) {
+  if (isEscapeKey(evt) && !isMessageOpen() && evt.target !== hashtagsInput && evt.target !== descriptionInput) {
     evt.preventDefault();
     closeUploadForm();
   }
@@ -54,8 +63,26 @@ closeButton.addEventListener('click', (evt) => {
   closeUploadForm();
 });
 
-form.addEventListener('submit', (evt) => {
-  if (!pristine.validate()) {
-    evt.preventDefault();
+function setSubmitButtonState(isDisabled) {
+  isSubmitting = isDisabled;
+  submitButton.disabled = isDisabled;
+  submitButton.textContent = isDisabled ? SubmitButtonText.SENDING : SubmitButtonText.IDLE;
+}
+
+function onFormSubmit(evt) {
+  evt.preventDefault();
+  if (isSubmitting || !pristine.validate()) {
+    return;
   }
-});
+
+  setSubmitButtonState(true);
+  sendData(new FormData(form))
+    .then(() => {
+      closeUploadForm();
+      showSuccessMessage();
+    })
+    .catch(showErrorMessage)
+    .finally(() => setSubmitButtonState(false));
+}
+
+form.addEventListener('submit', onFormSubmit);

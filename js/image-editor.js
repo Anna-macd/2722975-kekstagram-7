@@ -17,11 +17,11 @@ const slider = form.querySelector('.effect-level__slider');
 let scale = MAX_SCALE;
 let currentEffect = 'none';
 
-const setScale = (value) => {
+function setScale(value) {
   scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, value));
   scaleInput.value = `${scale}%`;
   preview.style.transform = `scale(${scale / MAX_SCALE})`;
-};
+}
 
 noUiSlider.create(slider, {
   range: {min: 0, max: 1},
@@ -39,7 +39,7 @@ slider.noUiSlider.on('update', () => {
   }
 });
 
-const setEffect = (name) => {
+function setEffect(name) {
   currentEffect = name;
   const effect = EFFECTS[name];
   effectContainer.classList.toggle('hidden', !effect);
@@ -53,13 +53,13 @@ const setEffect = (name) => {
     preview.style.filter = '';
     effectInput.value = '';
   }
-};
+}
 
-const resetImageEditor = () => {
+function resetImageEditor() {
   setScale(MAX_SCALE);
   form.querySelector('#effect-none').checked = true;
   setEffect('none');
-};
+}
 
 form.querySelector('.scale__control--smaller').addEventListener('click', () => setScale(scale - SCALE_STEP));
 form.querySelector('.scale__control--bigger').addEventListener('click', () => setScale(scale + SCALE_STEP));

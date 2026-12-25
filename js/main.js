@@ -10,5 +10,3 @@ function initPictures(photos) {
 }
 
 getData().then(initPictures).catch(showLoadError);
-
-// Temporary repository synchronization test.

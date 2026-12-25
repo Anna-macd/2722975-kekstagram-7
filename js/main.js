@@ -9,4 +9,5 @@ function initPictures(photos) {
   initFilters(photos, renderPictures);
 }
 
+// Загружаем фотографии для галереи.
 getData().then(initPictures).catch(showLoadError);

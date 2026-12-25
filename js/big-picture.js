@@ -73,7 +73,15 @@ function openBigPicture({url, description, likes, comments}) {
   closeButton.focus();
 }
 
-closeButton.addEventListener('click', closeBigPicture);
-commentsLoader.addEventListener('click', showMoreComments);
+function onCloseButtonClick() {
+  closeBigPicture();
+}
+
+function onCommentsLoaderClick() {
+  showMoreComments();
+}
+
+closeButton.addEventListener('click', onCloseButtonClick);
+commentsLoader.addEventListener('click', onCommentsLoaderClick);
 
 export {openBigPicture};
